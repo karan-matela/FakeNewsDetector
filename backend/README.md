@@ -16,3 +16,9 @@ The fact-check section uses `sentence-transformers/all-MiniLM-L6-v2` to compare
 extracted claims with Google Fact Check reviews. Its truth score is a
 similarity-weighted summary of review ratings; it is separate from the
 machine-learning prediction and confidence.
+
+Prediction history supports 1-to-5-star ratings and optional text feedback.
+The prediction response includes `prediction_id`, which can be submitted to
+`POST /rate` with `rating` and an optional `feedback` field. `GET
+/ratings/stats` returns the overall average, total, and count for each star
+level; existing SQLite history databases are migrated automatically at startup.

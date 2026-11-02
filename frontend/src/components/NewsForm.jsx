@@ -8,10 +8,21 @@ function NewsForm() {
     const [result, setResult] = useState(null);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [rating, setRating] = useState(0);
+    const [feedback, setFeedback] = useState("");
+    const [ratingError, setRatingError] = useState("");
+    const [ratingSubmitted, setRatingSubmitted] = useState(false);
+    const [ratingLoading, setRatingLoading] = useState(false);
+
+    const ratingLabels = ["Very Poor", "Poor", "Average", "Good", "Excellent"];
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
+        setRatingError("");
+        setRating(0);
+        setFeedback("");
+        setRatingSubmitted(false);
         setResult(null);
         setLoading(true);
         try {
@@ -23,6 +34,28 @@ function NewsForm() {
             setError(error.response?.data?.error || "Could not analyze the article. Please try again.");
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleRatingSubmit = async (e) => {
+        e.preventDefault();
+        setRatingError("");
+        setRatingLoading(true);
+
+        try {
+            await API.post("/rate", {
+                prediction_id: result.prediction_id,
+                rating,
+                feedback,
+            });
+            setRatingSubmitted(true);
+        } catch (requestError) {
+            setRatingError(
+                requestError.response?.data?.error ||
+                "Could not submit your rating. Please try again."
+            );
+        } finally {
+            setRatingLoading(false);
         }
     };
 
@@ -51,6 +84,58 @@ function NewsForm() {
                 <div className="card mt-4 p-3">
                     <h3>Machine-learning prediction: {result.prediction}</h3>
                     <p>ML confidence: {result.confidence}%</p>
+
+                    <form className="prediction-rating mt-4" onSubmit={handleRatingSubmit}>
+                        <h4>How helpful was this prediction?</h4>
+                        <div className="rating-stars" role="group" aria-label="Rate this prediction">
+                            {ratingLabels.map((label, index) => {
+                                const value = index + 1;
+                                return (
+                                    <button
+                                        className="rating-star"
+                                        type="button"
+                                        key={label}
+                                        aria-label={`${value} - ${label}`}
+                                        aria-pressed={rating === value}
+                                        onClick={() => {
+                                            setRating(value);
+                                            setRatingSubmitted(false);
+                                        }}
+                                    >
+                                        {value <= rating ? "★" : "☆"}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        {rating > 0 && (
+                            <p className="rating-label">{rating} = {ratingLabels[rating - 1]}</p>
+                        )}
+                        <label className="form-label mt-2" htmlFor="rating-feedback">
+                            Additional comments (optional)
+                        </label>
+                        <textarea
+                            id="rating-feedback"
+                            className="form-control"
+                            rows="2"
+                            value={feedback}
+                            onChange={(event) => {
+                                setFeedback(event.target.value);
+                                setRatingSubmitted(false);
+                            }}
+                            placeholder="Share any feedback about this prediction"
+                        />
+                        {ratingError && <p className="text-danger mt-2" role="alert">{ratingError}</p>}
+                        {ratingSubmitted && (
+                            <p className="text-success mt-2" role="status">Thanks for your feedback!</p>
+                        )}
+                        <button
+                            className="btn btn-primary mt-3"
+                            type="submit"
+                            disabled={ratingLoading || rating === 0}
+                        >
+                            {ratingLoading ? "Submitting..." : "Submit Rating"}
+                        </button>
+                    </form>
 
                     <hr />
                     <h4>Fact-check evidence</h4>

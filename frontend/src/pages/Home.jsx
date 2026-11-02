@@ -8,7 +8,7 @@ function Home() {
       </h1>
 
       <p className="text-center text-muted">
-        Detect whether a news article is real or fake using Machine Learning.
+        Helping users identify potential misinformation through AI analysis and fact-check evidence.
       </p>
 
       <NewsForm />

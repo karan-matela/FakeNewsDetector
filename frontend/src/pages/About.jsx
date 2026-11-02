@@ -25,8 +25,7 @@ function About() {
       <h1>About This Project</h1>
 
       <p>
-        This application uses machine learning to estimate whether submitted
-        news text resembles fake or real examples in its training data.
+        The Fake News Detection System is an intelligent fact-verification platform that combines machine learning, natural language processing (NLP), and external fact-checking services. The system analyzes news articles, extracts key claims, compares them against fact-check databases, and provides evidence-based credibility assessments.
       </p>
 
       <section className="mt-4">
@@ -61,10 +60,10 @@ function About() {
                         <div className="card p-3 h-100">
                         <h3>What these scores mean</h3>
                         <ul className="mb-0">
-                            <li><strong>Precision:</strong> how often a prediction is correct.</li>
-                            <li><strong>Recall:</strong> how many examples of a class were found.</li>
-                            <li><strong>F1-score:</strong> a combined precision and recall score.</li>
-                            <li><strong>Support:</strong> number of test examples in that class.</li>
+                            <li><strong>Precision:</strong> When the system makes a prediction, how often it is correct.</li>
+                            <li><strong>Recall:</strong> How many relevant articles the system successfully identifies.</li>
+                            <li><strong>F1-score:</strong> A balanced measure combining precision and recall.</li>
+                            <li><strong>Support:</strong> The number of evaluation samples for a category.</li>
                         </ul>
                         </div>
                     </div>
@@ -158,10 +157,7 @@ function About() {
       <section className="mt-4 mb-5">
         <h2>Disclaimer</h2>
         <p>
-          This tool provides a machine-learning prediction, not a verified
-          fact-check. It can be wrong. The confidence score describes the
-          model’s output and should not be treated as the probability that a
-          claim is true. Check important claims against reliable sources.
+          This system provides an automated credibility assessment based on machine learning predictions and available fact-check evidence. Results should be considered informational rather than definitive. While the system attempts to identify misinformation and retrieve relevant fact-checks, predictions and confidence scores may not always reflect the actual truthfulness of a claim. Users should verify important information using reliable and authoritative sources.
         </p>
       </section>
     </main>
