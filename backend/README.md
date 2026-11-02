@@ -1,0 +1,18 @@
+# Backend setup
+
+Install the Python dependencies from this directory:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m spacy download en_core_web_sm
+.\venv\Scripts\python.exe ..\setup_nltk.py
+```
+
+Set `GOOGLE_FACT_CHECK_API_KEY` to a Google Fact Check Tools API key before
+starting the Flask server. Without a key, the machine-learning prediction still
+runs and the fact-check section reports that it is not configured.
+
+The fact-check section uses `sentence-transformers/all-MiniLM-L6-v2` to compare
+extracted claims with Google Fact Check reviews. Its truth score is a
+similarity-weighted summary of review ratings; it is separate from the
+machine-learning prediction and confidence.

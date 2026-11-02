@@ -1,0 +1,18 @@
+[
+    {
+        "sentence": "NASA confirms discovery of water on the moon.",
+        "fact_check_query": "NASA confirms discovery of water on the moon.",
+        "entities": [
+            {
+                "text": "NASA",
+                "label": "ORG"
+            }
+        ],
+        "numbers": [],
+        "attributed_claims": [],
+        "propositions": [
+            "NASA confirms discovery of water on the moon."
+        ],
+        "svo": []
+    }
+]
