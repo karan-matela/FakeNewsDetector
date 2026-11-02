@@ -47,10 +47,18 @@ def predict():
             "message": str(exc),
         }
 
+    fact_check_queries = " ".join(
+        claim["claim"].strip()
+        for claim in result.get("fact_check", {}).get("claims", [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("claim"), str)
+        and claim["claim"].strip()
+    )
     prediction_id = save_prediction(
         news_text,
         result["prediction"],
         result["confidence"],
+        fact_check_queries,
     )
     result["prediction_id"] = prediction_id
 
@@ -59,7 +67,16 @@ def predict():
 
 @app.route("/history", methods=["GET"])
 def history():
-    return jsonify(fetch_history())
+    search = request.args.get("search", "").strip()
+    sort = request.args.get("sort", "date_desc")
+    prediction_filter = request.args.get("filter", "all")
+
+    if sort not in {"date_desc", "date_asc", "rating_desc", "article_asc"}:
+        return jsonify({"error": "Unsupported sort option."}), 400
+    if prediction_filter not in {"all", "Fake News", "Real News"}:
+        return jsonify({"error": "Unsupported prediction filter."}), 400
+
+    return jsonify(fetch_history(search, sort, prediction_filter))
 
 
 @app.route("/rate", methods=["POST"])

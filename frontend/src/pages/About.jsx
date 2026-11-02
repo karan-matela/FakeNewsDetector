@@ -21,19 +21,17 @@ function About() {
   }, []);
 
   return (
-    <main className="container mt-4">
-      <h1>About This Project</h1>
+    <main className="about-page">
+      <h1 className="about-title">About This Project</h1>
 
-      <p>
+      <p className="about-intro">
         The Fake News Detection System is an intelligent fact-verification platform that combines machine learning, natural language processing (NLP), and external fact-checking services. The system analyzes news articles, extracts key claims, compares them against fact-check databases, and provides evidence-based credibility assessments.
       </p>
 
-      <section className="mt-4">
+      <section className="about-section">
         <h2>Model evaluation</h2>
         <p>
-          These results are loaded from the backend evaluation report.
-          The confusion matrix follows the label order used during training:
-          0 = Fake News, 1 = Real News.
+          The following metrics summarize the model's performance on the evaluation dataset.
         </p>
 
         {loading && <p>Loading evaluation report...</p>}
@@ -63,7 +61,6 @@ function About() {
                             <li><strong>Precision:</strong> When the system makes a prediction, how often it is correct.</li>
                             <li><strong>Recall:</strong> How many relevant articles the system successfully identifies.</li>
                             <li><strong>F1-score:</strong> A balanced measure combining precision and recall.</li>
-                            <li><strong>Support:</strong> The number of evaluation samples for a category.</li>
                         </ul>
                         </div>
                     </div>
@@ -78,7 +75,7 @@ function About() {
                             <th>Precision</th>
                             <th>Recall</th>
                             <th>F1-score</th>
-                            <th>Test articles</th>
+                            <th>Articles Evaluated</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -137,7 +134,7 @@ function About() {
         )}
       </section>
 
-      <section className="mt-4">
+      <section className="about-section">
         <h2>Dataset source</h2>
         <p>
           The current training script uses <code>Fake.csv</code> and{" "}
@@ -154,7 +151,7 @@ function About() {
         </p>
       </section>
 
-      <section className="mt-4 mb-5">
+      <section className="about-section about-disclaimer">
         <h2>Disclaimer</h2>
         <p>
           This system provides an automated credibility assessment based on machine learning predictions and available fact-check evidence. Results should be considered informational rather than definitive. While the system attempts to identify misinformation and retrieve relevant fact-checks, predictions and confidence scores may not always reflect the actual truthfulness of a claim. Users should verify important information using reliable and authoritative sources.

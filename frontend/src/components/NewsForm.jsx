@@ -60,9 +60,13 @@ function NewsForm() {
     };
 
     return (
-        <div className="container mt-5">
-            <form onSubmit={handleSubmit}>
+        <div className="news-form">
+            <form className="news-input-card" onSubmit={handleSubmit}>
+                <label className="form-label" htmlFor="news-article">
+                    Article text
+                </label>
                 <textarea
+                    id="news-article"
                     className="form-control"
                     rows="8"
                     placeholder="Paste News Here..."
@@ -70,20 +74,23 @@ function NewsForm() {
                     onChange={(e) => setText(e.target.value)}
                     required
                 />
-                <button
-                    className="btn btn-primary mt-3"
-                    type="submit"
-                    disabled={loading}
-                >
-                    {loading ? "Analyzing..." : "Detect News"}
-                </button>
+                <div className="news-submit-row">
+                    <span className="news-input-hint">Paste the article you want to check.</span>
+                    <button
+                        className="btn btn-primary"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading ? "Analyzing..." : "Detect News"}
+                    </button>
+                </div>
             </form>
 
             {error && <div className="alert alert-danger mt-4">{error}</div>}
             {result && (
-                <div className="card mt-4 p-3">
+                <div className="card prediction-result-card mt-4 p-4">
                     <h3>Machine-learning prediction: {result.prediction}</h3>
-                    <p>ML confidence: {result.confidence}%</p>
+                    <p className="prediction-confidence">ML confidence: {result.confidence}%</p>
 
                     <form className="prediction-rating mt-4" onSubmit={handleRatingSubmit}>
                         <h4>How helpful was this prediction?</h4>
@@ -138,7 +145,7 @@ function NewsForm() {
                     </form>
 
                     <hr />
-                    <h4>Fact-check evidence</h4>
+                    <h4 className="fact-check-title">Fact-check evidence</h4>
                     {result.fact_check?.truth_score !== null &&
                     result.fact_check?.truth_score !== undefined ? (
                         <p>

@@ -21,4 +21,11 @@ Prediction history supports 1-to-5-star ratings and optional text feedback.
 The prediction response includes `prediction_id`, which can be submitted to
 `POST /rate` with `rating` and an optional `feedback` field. `GET
 /ratings/stats` returns the overall average, total, and count for each star
-level; existing SQLite history databases are migrated automatically at startup.
+level, along with total prediction, fake-news, and real-news counts; existing
+SQLite history databases are migrated automatically at startup.
+
+`GET /history` optionally accepts `search`, `sort`, and `filter` query
+parameters. Supported sort values are `date_desc`, `date_asc`, `rating_desc`,
+and `article_asc`; supported filters are `all`, `Fake News`, and `Real News`.
+Search matches article text, prediction labels, and extracted fact-check claims.
+The claim text is stored with each prediction for subsequent history searches.

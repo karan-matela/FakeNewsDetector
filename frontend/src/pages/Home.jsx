@@ -2,17 +2,17 @@ import NewsForm from "../components/NewsForm";
 
 function Home() {
   return (
-    <div className="container mt-5">
-      <h1 className="text-center mb-4">
+    <main className="home-page">
+      <h1 className="home-title">
         Fake News Detection System
       </h1>
 
-      <p className="text-center text-muted">
+      <p className="home-description">
         Helping users identify potential misinformation through AI analysis and fact-check evidence.
       </p>
 
       <NewsForm />
-    </div>
+    </main>
   );
 }
 
