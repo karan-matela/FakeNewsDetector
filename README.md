@@ -48,7 +48,7 @@ FakeNewsDetector/
 │   ├── model.pkl
 │   ├── vectorizer.pkl
 │   └── requirements.txt
-├── frontend/
+└── frontend/
     ├── src/
     ├── public/
     └── package.json
