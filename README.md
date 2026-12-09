@@ -88,11 +88,77 @@ Set the Google Fact Check API key:
 $env:GOOGLE_FACT_CHECK_API_KEY="your_api_key_here"
 ```
 
-Train the machine-learning model:
+Training Dataset Setup
+Create a folder named dataset at the project root:
+
+
+The existing training script expects these files:
+
+
+## Training Dataset Setup
+
+Create a folder named `dataset` at the project root:
+
+```text
+FakeNewsDetector/
+├── backend/
+├── frontend/
+├── dataset/
+│   ├── Fake.csv
+│   ├── True.csv
+│   └── WELFake_Dataset.csv
+└── README.md
+```
+
+The existing training script expects these files:
+
+```text
+../dataset/Fake.csv
+../dataset/True.csv
+```
+
+### Required Format
+
+**Fake.csv** must contain at least a `text` column:
+
+```csv
+title,text,subject,date
+Example heading,Complete text of the fake news article.,News
+```
+
+**True.csv** must contain at least a `text` column:
+
+```csv
+title,text,subject,date
+Example heading,Complete text of the real news article.,News
+```
+
+The script automatically assigns labels:
+
+- `Fake.csv` → `0`
+- `True.csv` → `1`
+
+Do not rename the `text` column or remove it. Extra columns such as `title`, `subject`, and `date` are allowed.
+
+- `0` represents fake news.
+- `1` represents real news.
+- Text values must not be empty.
+- The file must be UTF-8 encoded.
+- The default `train_model.py` currently reads `Fake.csv` and `True.csv`, so WELFake support requires updating the dataset-loading code.
+
+## Setup Steps
+
+1. Create the project-level `dataset` folder.
+2. Download or collect fake and real news CSV files.
+3. Ensure each file contains a valid `text` column.
+4. Place the files inside `dataset/`.
+5. From the `backend` folder, run:
 
 ```powershell
 py train_model.py
 ```
+
+The script will save `model.pkl` and `vectorizer.pkl` inside the `backend` folder.
 
 Start the Flask server:
 
